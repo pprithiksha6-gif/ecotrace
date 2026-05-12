@@ -3,7 +3,7 @@ const app = express();
 
 app.use(express.json());
 
-// HOME
+// HOME ROUTE
 app.get("/", (req, res) => {
   res.json({ message: "EcoTrace Backend Running 🚀" });
 });
@@ -26,6 +26,9 @@ app.post("/api/user", (req, res) => {
   });
 });
 
-app.listen(5000, () => {
-  console.log("Backend running on port 5000");
+// IMPORTANT FIX FOR RENDER
+const PORT = process.env.PORT || 5000;
+
+app.listen(PORT, () => {
+  console.log(`Backend running on port ${PORT}`);
 });
